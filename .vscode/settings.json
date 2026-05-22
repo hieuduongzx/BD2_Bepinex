@@ -1,0 +1,6 @@
+{
+    "dotnet.preferCSharpExtension": true,
+    "dotrush.roslyn.projectOrSolutionFiles": [
+        "a:\\Dev\\Dev Tool Cheat\\Brown Dust 2\\BD2_MOD_Bepinex\\BD2MOD.sln"
+    ]
+}
