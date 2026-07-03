@@ -10,7 +10,7 @@ using BD2MOD.UI.Theme;
 namespace BD2MOD.UI
 {
     /// <summary>
-    /// Orchestrator UI: window, header, tab bar, status bar.
+    /// Orchestrator UI: header, left sidebar (tabs), content area, status bar.
     /// Mỗi tab tự lo phần render nội dung của mình (xem UI/Tabs/*).
     /// </summary>
     public class UIManager
@@ -90,22 +90,16 @@ namespace BD2MOD.UI
 
             if (!_minimized)
             {
-                DrawTabBar();
+                // Body = sidebar (trái) + content (phải)
+                float bodyHeight = _windowRect.height
+                                   - UITheme.HeaderHeight
+                                   - UITheme.StatusBarHeight;
+                if (bodyHeight < 60f) bodyHeight = 60f;
 
-                // Content area - chừa chỗ cho status bar phía dưới
-                float contentHeight = _windowRect.height
-                                      - UITheme.HeaderHeight
-                                      - UITheme.TabHeight
-                                      - UITheme.StatusBarHeight
-                                      - UITheme.SpacingMd;
-                if (contentHeight < 60f) contentHeight = 60f;
-
-                GUILayout.BeginVertical(_styles.Panel, GUILayout.Height(contentHeight));
-                if (_currentTab >= 0 && _currentTab < _tabs.Count)
-                {
-                    _tabs[_currentTab].Draw(_styles);
-                }
-                GUILayout.EndVertical();
+                GUILayout.BeginHorizontal();
+                DrawSidebar(bodyHeight);
+                DrawContent(bodyHeight);
+                GUILayout.EndHorizontal();
             }
 
             // Overlay header & status bar (absolute) sau khi layout đã xong
@@ -116,19 +110,79 @@ namespace BD2MOD.UI
             GUI.DragWindow(new Rect(0, 0, _windowRect.width - 60, UITheme.HeaderHeight));
         }
 
+        #region Sidebar
+
+        private void DrawSidebar(float height)
+        {
+            GUILayout.BeginVertical(_styles.Sidebar,
+                GUILayout.Width(UITheme.SidebarWidth),
+                GUILayout.Height(height));
+
+            GUILayout.Space(UITheme.SpacingSm);
+
+            for (int i = 0; i < _tabs.Count; i++)
+            {
+                var t = _tabs[i];
+                bool active = _currentTab == i;
+                var style = active ? _styles.SidebarTabActive : _styles.SidebarTab;
+                string label = string.IsNullOrEmpty(t.Icon) ? t.Title : $"{t.Icon}  {t.Title}";
+
+                if (GUILayout.Button(label, style,
+                    GUILayout.ExpandWidth(true),
+                    GUILayout.Height(UITheme.SidebarTabHeight)))
+                {
+                    _currentTab = i;
+                }
+
+                // Accent strip bên trái cho tab active
+                if (active)
+                {
+                    var r = GUILayoutUtility.GetLastRect();
+                    GUI.DrawTexture(
+                        new Rect(r.x, r.y, UITheme.SidebarAccentWidth, r.height),
+                        TextureCache.Get(UITheme.SidebarAccent));
+                }
+            }
+
+            GUILayout.FlexibleSpace();
+
+            // Footer: hotkey hint nhỏ ở dưới sidebar
+            GUILayout.Label("F8 / Ins", _styles.SidebarFooter);
+
+            GUILayout.EndVertical();
+        }
+
+        #endregion
+
+        #region Content
+
+        private void DrawContent(float height)
+        {
+            GUILayout.BeginVertical(_styles.Panel, GUILayout.Height(height));
+            if (_currentTab >= 0 && _currentTab < _tabs.Count)
+            {
+                _tabs[_currentTab].Draw(_styles);
+            }
+            GUILayout.EndVertical();
+        }
+
+        #endregion
+
+        #region Header
+
         private void DrawHeader()
         {
             var headerRect = new Rect(0, 0, _windowRect.width, UITheme.HeaderHeight);
             GUI.DrawTexture(headerRect, TextureCache.Get(UITheme.HeaderBg));
 
             // Title left
-            string title = $"BD2 MOD v2.0";
+            string title = "BD2 MOD v2.0";
             string subtitle = string.IsNullOrEmpty(_currentSceneName) ? "" : _currentSceneName;
             GUI.Label(new Rect(0, 0, _windowRect.width - 80, UITheme.HeaderHeight),
                 $"  {title}    |    {subtitle}", _styles.Header);
 
             // Buttons (minimize, close) - positioned absolute
-            float btnSize = 24f;
+            float btnSize = 22f;
             float btnY = (UITheme.HeaderHeight - btnSize) * 0.5f;
             float rightPad = 6f;
 
@@ -148,33 +202,22 @@ namespace BD2MOD.UI
             }
         }
 
-        private void DrawTabBar()
-        {
-            GUILayout.BeginHorizontal();
-            for (int i = 0; i < _tabs.Count; i++)
-            {
-                var t = _tabs[i];
-                var style = (_currentTab == i) ? _styles.TabActive : _styles.TabInactive;
-                string label = string.IsNullOrEmpty(t.Icon) ? t.Title : $"{t.Icon}  {t.Title}";
-                if (GUILayout.Button(label, style, GUILayout.ExpandWidth(true), GUILayout.Height(UITheme.TabHeight)))
-                {
-                    _currentTab = i;
-                }
-            }
-            GUILayout.EndHorizontal();
-            GUILayout.Space(UITheme.SpacingSm);
-        }
+        #endregion
+
+        #region Status bar
 
         private void DrawStatusBar()
         {
             string status = _isOperationInProgress
                 ? "Working..."
-                : "Ready  |  Insert/Home: Toggle  |  1-5: Speed";
+                : "Ready  |  F8/Insert/Home: Toggle  |  1-5: Speed";
 
             var rect = new Rect(0, _windowRect.height - UITheme.StatusBarHeight,
                 _windowRect.width, UITheme.StatusBarHeight);
             GUI.DrawTexture(rect, TextureCache.Get(UITheme.StatusBarBg));
             GUI.Label(rect, status, _styles.StatusBar);
         }
+
+        #endregion
     }
 }

@@ -30,6 +30,10 @@ namespace BD2MOD.UI.Theme
         public GUIStyle StatusBar { get; private set; }
         public GUIStyle CloseButton { get; private set; }
         public GUIStyle IconButton { get; private set; }
+        public GUIStyle Sidebar { get; private set; }
+        public GUIStyle SidebarTab { get; private set; }
+        public GUIStyle SidebarTabActive { get; private set; }
+        public GUIStyle SidebarFooter { get; private set; }
 
         public void EnsureBuilt()
         {
@@ -224,6 +228,51 @@ namespace BD2MOD.UI.Theme
             };
             StatusBar.normal.textColor = UITheme.TextMuted;
             StatusBar.normal.background = TextureCache.Get(UITheme.StatusBarBg);
+
+            // Sidebar panel
+            Sidebar = new GUIStyle
+            {
+                padding = new RectOffset(0, 0, 0, 0),
+                margin = new RectOffset(0, 0, 0, 0)
+            };
+            Sidebar.normal.background = TextureCache.Get(UITheme.SidebarBg);
+
+            // Sidebar tab buttons (vertical, left-aligned with indent for accent strip)
+            SidebarTab = new GUIStyle(GUI.skin.button)
+            {
+                fontSize = 12,
+                fontStyle = FontStyle.Normal,
+                alignment = TextAnchor.MiddleLeft,
+                padding = new RectOffset(14, 8, 8, 8),
+                margin = new RectOffset(0, 0, 0, 2),
+                border = new RectOffset(0, 0, 0, 0)
+            };
+            SidebarTab.normal.background = TextureCache.Get(UITheme.SidebarTabBg);
+            SidebarTab.hover.background = TextureCache.Get(UITheme.SidebarTabHover);
+            SidebarTab.active.background = TextureCache.Get(UITheme.SidebarTabHover);
+            SidebarTab.normal.textColor = UITheme.TextSecondary;
+            SidebarTab.hover.textColor = UITheme.TextPrimary;
+            SidebarTab.focused.textColor = UITheme.TextPrimary;
+
+            SidebarTabActive = new GUIStyle(SidebarTab)
+            {
+                fontStyle = FontStyle.Bold
+            };
+            SidebarTabActive.normal.background = TextureCache.Get(UITheme.SidebarTabActiveBg);
+            SidebarTabActive.hover.background = TextureCache.Get(UITheme.SidebarTabActiveBg);
+            SidebarTabActive.active.background = TextureCache.Get(UITheme.SidebarTabActiveBg);
+            SidebarTabActive.normal.textColor = Color.white;
+            SidebarTabActive.hover.textColor = Color.white;
+
+            // Sidebar footer (small muted label)
+            SidebarFooter = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 9,
+                alignment = TextAnchor.LowerLeft,
+                padding = new RectOffset(10, 6, 4, 6),
+                wordWrap = true
+            };
+            SidebarFooter.normal.textColor = UITheme.TextMuted;
         }
     }
 }

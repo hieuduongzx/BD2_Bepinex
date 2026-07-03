@@ -5,6 +5,7 @@ namespace BD2MOD.Managers.Features.Equipment
     /// </summary>
     public static class EquipmentConstant
     {
-        public const string AutoSettingMethod = "ὨὦὢὩὦὢὦὢὡὠὨ";
+        // Token: 0x0601A23A - private void(int max, bool reset = true)
+        public const string AutoSettingMethod = "ὯὠὫὪὧὠὪὥὡὪὫ";
     }
 }

@@ -121,8 +121,11 @@ namespace BD2MOD.Core
 
         private void HandleHotkeys()
         {
-            // Toggle menu: Insert hoặc Home
-            if (Input.GetKeyDown(KeyCode.Insert) || Input.GetKeyDown(KeyCode.Home))
+            // Toggle menu: Insert, Home, hoặc F8 (dự phòng)
+            bool toggle = Input.GetKeyDown(KeyCode.Insert)
+                          || Input.GetKeyDown(KeyCode.Home)
+                          || Input.GetKeyDown(KeyCode.F8);
+            if (toggle)
             {
                 _uiManager.ShowMenu = !_uiManager.ShowMenu;
             }

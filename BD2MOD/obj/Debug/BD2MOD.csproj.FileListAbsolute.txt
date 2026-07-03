@@ -239,7 +239,6 @@ A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Unity.Burst.
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Coffee.UIParticle.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\UnityEngine.AssetBundleModule.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\UnityEngine.AndroidJNIModule.dll
-A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Auth.Firebase.Email.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Gpg.Neon.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Iap.dll
@@ -344,3 +343,17 @@ A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\obj\Debug\BD2MOD.cspro
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\obj\Debug\BD2MOD.csproj.Up2Date
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\obj\Debug\BD2MOD.dll
 A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\obj\Debug\BD2MOD.pdb
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Vuplex.WebView.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.MyCard.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Iap.Xsolla.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Purchase.Unified.Bd2.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Auth.Email.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Purchase.MyCard.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Purchase.OneStore.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.SDK.Extensions.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.SDK.UnityPurchasing.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.SDK.Common.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.SDK.Store.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Neo.Unity.Neon.Purchase.Xsolla.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.UnitySDK.dll
+A:\Dev\Dev Tool Cheat\Brown Dust 2\Bepinex_Project\BD2MOD\bin\Debug\Xsolla.SDK.Utils.dll

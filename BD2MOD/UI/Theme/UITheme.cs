@@ -10,13 +10,17 @@ namespace BD2MOD.UI.Theme
     {
         #region Window
 
-        public const float WindowWidth = 460f;
-        public const float WindowMinHeight = 300f;
+        public const float WindowWidth = 580f;
+        public const float WindowMinHeight = 320f;
         public const float WindowMaxHeight = 720f;
         public const int WindowId = 19750;
-        public const float HeaderHeight = 38f;
-        public const float TabHeight = 30f;
+        public const float HeaderHeight = 32f;
         public const float StatusBarHeight = 22f;
+
+        // Sidebar (left vertical tab strip)
+        public const float SidebarWidth = 112f;
+        public const float SidebarTabHeight = 42f;
+        public const float SidebarAccentWidth = 3f;
 
         #endregion
 
@@ -44,9 +48,16 @@ namespace BD2MOD.UI.Theme
         public static readonly Color WindowBg = new Color(0.10f, 0.11f, 0.14f, 0.97f);
         public static readonly Color HeaderBg = new Color(0.13f, 0.15f, 0.20f, 0.98f);
         public static readonly Color PanelBg = new Color(0.14f, 0.15f, 0.19f, 0.95f);
-        public static readonly Color PanelInnerBg = new Color(0.17f, 0.18f, 0.23f, 0.95f);
+        public static readonly Color PanelInnerBg = new Color(0.15f, 0.16f, 0.20f, 0.95f);
         public static readonly Color ItemBg = new Color(0.20f, 0.21f, 0.26f, 0.85f);
         public static readonly Color StatusBarBg = new Color(0.08f, 0.09f, 0.12f, 0.95f);
+
+        // Sidebar
+        public static readonly Color SidebarBg = new Color(0.08f, 0.09f, 0.12f, 0.98f);
+        public static readonly Color SidebarTabBg = new Color(0.00f, 0.00f, 0.00f, 0.00f);
+        public static readonly Color SidebarTabHover = new Color(0.20f, 0.22f, 0.28f, 0.85f);
+        public static readonly Color SidebarTabActiveBg = new Color(0.16f, 0.20f, 0.28f, 0.98f);
+        public static readonly Color SidebarAccent = new Color(0.40f, 0.75f, 1.00f);
 
         // Accent / Brand
         public static readonly Color Accent = new Color(0.40f, 0.75f, 1.00f);
@@ -61,7 +72,7 @@ namespace BD2MOD.UI.Theme
         public static readonly Color ButtonWarning = new Color(0.95f, 0.65f, 0.25f);
         public static readonly Color ButtonSuccess = new Color(0.35f, 0.75f, 0.45f);
 
-        // Tabs
+        // Tabs (legacy top bar - kept for compatibility but unused)
         public static readonly Color TabActive = new Color(0.30f, 0.55f, 0.80f);
         public static readonly Color TabInactive = new Color(0.16f, 0.17f, 0.22f);
 
