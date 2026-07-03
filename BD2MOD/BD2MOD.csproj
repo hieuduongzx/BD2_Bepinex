@@ -122,6 +122,16 @@
 
     <!-- UI -->
     <Compile Include="UI\UIManager.cs" />
+    <Compile Include="UI\Theme\UITheme.cs" />
+    <Compile Include="UI\Theme\TextureCache.cs" />
+    <Compile Include="UI\Theme\UIStyles.cs" />
+    <Compile Include="UI\Components\Section.cs" />
+    <Compile Include="UI\Components\ConfirmButton.cs" />
+    <Compile Include="UI\Components\ToggleButton.cs" />
+    <Compile Include="UI\Tabs\IUITab.cs" />
+    <Compile Include="UI\Tabs\GeneralTab.cs" />
+    <Compile Include="UI\Tabs\ModsTab.cs" />
+    <Compile Include="UI\Tabs\ObjectsTab.cs" />
 
     <!-- Extensions -->
     <Compile Include="Extensions\ComponentExtensions.cs" />

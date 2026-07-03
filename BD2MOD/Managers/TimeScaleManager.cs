@@ -54,26 +54,17 @@ namespace BD2MOD.Managers
         {
             var options = ModConfiguration.TimeScaleOptions;
 
-            // Xử lý phím 1-5 để điều chỉnh tốc độ game
-            if (Input.GetKeyDown(KeyCode.Alpha1) && options.Length > 0)
+            // Phím 1-5 (Alpha1..Alpha5) bind tới slot 0..4
+            const int hotkeyCount = 5;
+            int max = options.Length < hotkeyCount ? options.Length : hotkeyCount;
+
+            for (int i = 0; i < max; i++)
             {
-                SetTimeScale(0);
-            }
-            else if (Input.GetKeyDown(KeyCode.Alpha2) && options.Length > 1)
-            {
-                SetTimeScale(1);
-            }
-            else if (Input.GetKeyDown(KeyCode.Alpha3) && options.Length > 2)
-            {
-                SetTimeScale(2);
-            }
-            else if (Input.GetKeyDown(KeyCode.Alpha4) && options.Length > 3)
-            {
-                SetTimeScale(3);
-            }
-            else if (Input.GetKeyDown(KeyCode.Alpha5) && options.Length > 4)
-            {
-                SetTimeScale(4);
+                if (Input.GetKeyDown(KeyCode.Alpha1 + i))
+                {
+                    SetTimeScale(i);
+                    return;
+                }
             }
         }
     }

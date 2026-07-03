@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using BD2MOD.Constants;
@@ -293,27 +292,25 @@ namespace BD2MOD.Managers
 
                 // Sử dụng cached property
                 var property = GetCachedProperty(propertyName);
-                if (property != null)
-                {
-                    var newObjects = (property.GetValue(instance) as IEnumerable<object>)?.ToList();
-                    if (newObjects != null)
-                    {
-                        // Cập nhật list - sử dụng extension method
-                        targetList.Clear();
-                        foreach (var obj in newObjects)
-                        {
-                            if (obj.IsValidObject())
-                            {
-                                targetList.Add(obj);
-                            }
-                        }
+                if (property == null) return;
 
-                        // Đặc biệt cho RewardObject: thêm monsters có chứa "FieldMonster"
-                        if (propertyName == FieldObjectConstants.FieldRewardObjectController)
-                        {
-                            AddFieldMonstersToRewardList(targetList, instance, _cachedGameFieldManagerType);
-                        }
+                var raw = property.GetValue(instance) as IEnumerable<object>;
+                if (raw == null) return;
+
+                // Iterate trực tiếp - tránh ToList() allocate trung gian
+                targetList.Clear();
+                foreach (var obj in raw)
+                {
+                    if (obj.IsValidObject())
+                    {
+                        targetList.Add(obj);
                     }
+                }
+
+                // Đặc biệt cho RewardObject: thêm monsters có chứa "FieldMonster"
+                if (propertyName == FieldObjectConstants.FieldRewardObjectController)
+                {
+                    AddFieldMonstersToRewardList(targetList, instance, _cachedGameFieldManagerType);
                 }
             }
             catch (System.Exception e)
@@ -329,29 +326,25 @@ namespace BD2MOD.Managers
                 targetList.Clear();
                 var addedCount = 0;
 
-                // Sử dụng cached property
                 var baseProperty = GetCachedProperty(FieldObjectConstants.FieldObjectBase);
-                if (baseProperty != null)
-                {
-                    var baseObjectsList = (baseProperty.GetValue(gameFieldManagerInstance) as IEnumerable<object>)?.ToList();
-                    if (baseObjectsList != null)
-                    {
-                        foreach (var obj in baseObjectsList)
-                        {
-                            if (obj == null) continue;
+                if (baseProperty == null) return;
 
-                            var comp = obj as Component;
-                            var gameObject = comp?.gameObject;
-                            if (gameObject != null && gameObject.activeInHierarchy)
-                            {
-                                // Kiểm tra xem tên object có chứa "NPC" không (case-insensitive)
-                                if (gameObject.name.ToUpper().Contains("NPC"))
-                                {
-                                    targetList.Add(obj);
-                                    addedCount++;
-                                }
-                            }
-                        }
+                var raw = baseProperty.GetValue(gameFieldManagerInstance) as IEnumerable<object>;
+                if (raw == null) return;
+
+                foreach (var obj in raw)
+                {
+                    if (obj == null) continue;
+
+                    var comp = obj as Component;
+                    var go = comp?.gameObject;
+                    if (go == null || !go.activeInHierarchy) continue;
+
+                    // Case-insensitive contains "NPC" - không allocate string mới
+                    if (go.name.IndexOf("NPC", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        targetList.Add(obj);
+                        addedCount++;
                     }
                 }
 
@@ -369,25 +362,24 @@ namespace BD2MOD.Managers
             {
                 var addedCount = 0;
 
-                // Sử dụng cached property
                 var monsterProperty = GetCachedProperty(FieldObjectConstants.FieldMonsterController);
-                if (monsterProperty != null)
-                {
-                    var monsterObjectsList = (monsterProperty.GetValue(gameFieldManagerInstance) as IEnumerable<object>)?.ToList();
-                    if (monsterObjectsList != null)
-                    {
-                        foreach (var monster in monsterObjectsList)
-                        {
-                            if (monster == null) continue;
+                if (monsterProperty == null) return;
 
-                            var comp = monster as Component;
-                            var gameObject = comp?.gameObject;
-                            if (gameObject != null && gameObject.activeInHierarchy && gameObject.name.Contains("FieldMonster"))
-                            {
-                                targetList.Add(monster);
-                                addedCount++;
-                            }
-                        }
+                var raw = monsterProperty.GetValue(gameFieldManagerInstance) as IEnumerable<object>;
+                if (raw == null) return;
+
+                foreach (var monster in raw)
+                {
+                    if (monster == null) continue;
+
+                    var comp = monster as Component;
+                    var go = comp?.gameObject;
+                    if (go == null || !go.activeInHierarchy) continue;
+
+                    if (go.name.IndexOf("FieldMonster", System.StringComparison.Ordinal) >= 0)
+                    {
+                        targetList.Add(monster);
+                        addedCount++;
                     }
                 }
 
@@ -404,7 +396,13 @@ namespace BD2MOD.Managers
 
         public int GetValidObjectCount(List<object> objects)
         {
-            return objects.Count(obj => obj.IsValidObject());
+            if (objects == null) return 0;
+            int count = 0;
+            for (int i = 0; i < objects.Count; i++)
+            {
+                if (objects[i].IsValidObject()) count++;
+            }
+            return count;
         }
 
         public List<object> GetFilteredObjects(List<object> objects, string searchText, int maxDisplay = 100)

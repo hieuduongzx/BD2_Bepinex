@@ -72,7 +72,7 @@ namespace BD2MOD
         }
 
         /// <summary>
-        /// Kiểm tra xem object có match search text không
+        /// Kiểm tra xem object có match search text không (case-insensitive, no allocation)
         /// </summary>
         public static bool MatchesSearch(this object obj, string searchText)
         {
@@ -82,9 +82,9 @@ namespace BD2MOD
             var go = obj.GetGameObjectSafely();
             if (go == null) return false;
 
-            var searchLower = searchText.ToLower();
-            return obj.GetType().Name.ToLower().Contains(searchLower) ||
-                   go.name.ToLower().Contains(searchLower);
+            // IndexOf với OrdinalIgnoreCase: không allocate string mới
+            return obj.GetType().Name.IndexOf(searchText, System.StringComparison.OrdinalIgnoreCase) >= 0
+                || go.name.IndexOf(searchText, System.StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         /// <summary>

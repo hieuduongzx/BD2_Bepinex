@@ -14,6 +14,11 @@ namespace BD2MOD.Managers
     {
         private MonoBehaviour coroutineRunner;
 
+        // Cache reflection - tránh AccessTools.TypeByName mỗi lần gọi
+        private System.Type _playerControllerType;
+        private bool _playerTypeResolved;
+        private readonly Dictionary<System.Type, MethodInfo> _interactionMethodCache = new Dictionary<System.Type, MethodInfo>();
+
         public TeleportInteractManager(MonoBehaviour runner)
         {
             coroutineRunner = runner;
@@ -23,10 +28,14 @@ namespace BD2MOD.Managers
         {
             try
             {
-                var playerControllerType = AccessTools.TypeByName("PlayerController");
-                if (playerControllerType == null) return Vector3.zero;
+                if (!_playerTypeResolved)
+                {
+                    _playerControllerType = AccessTools.TypeByName("PlayerController");
+                    _playerTypeResolved = true;
+                }
+                if (_playerControllerType == null) return Vector3.zero;
 
-                var player = Object.FindObjectOfType(playerControllerType);
+                var player = Object.FindObjectOfType(_playerControllerType);
                 if (player != null)
                 {
                     var transform = (player as Component)?.transform;
@@ -74,16 +83,22 @@ namespace BD2MOD.Managers
                     Debug.LogWarning($"[BD2Mod] Cannot interact with inactive object: {obj.GetType().Name}");
                     return;
                 }
-                Debug.Log($"[BD2Mod] Attempting to interact with {obj.GetType().Name}");
-                var interactionMethod = obj.GetType().GetMethod("InteractionFieldObject", BindingFlags.Public | BindingFlags.Instance);
+
+                var type = obj.GetType();
+                if (!_interactionMethodCache.TryGetValue(type, out var interactionMethod))
+                {
+                    interactionMethod = type.GetMethod("InteractionFieldObject",
+                        BindingFlags.Public | BindingFlags.Instance);
+                    _interactionMethodCache[type] = interactionMethod; // cache cả null để khỏi reflect lại
+                }
+
                 if (interactionMethod != null)
                 {
                     interactionMethod.Invoke(obj, null);
-                    Debug.Log($"[BD2Mod] Successfully interacted with {obj.GetType().Name}");
                 }
                 else
                 {
-                    Debug.LogWarning($"[BD2Mod] No InteractionFieldObject method found for {obj.GetType().Name}");
+                    Debug.LogWarning($"[BD2Mod] No InteractionFieldObject method found for {type.Name}");
                 }
             }
             catch (System.Exception e)
